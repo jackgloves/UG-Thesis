@@ -1,0 +1,49 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the Excel sheets the script imports: monthly factor returns and a 9th portfolio */
+5          data datainput;
+6            do t=1 to 40;
+7              MKT = round(0.02*sin(t*1.3) + 0.01*cos(t*0.7), 0.0001);
+8              SMB = round(0.015*cos(t*0.9) + 0.005*sin(t*2.1), 0.0001);
+9              HML = round(0.012*sin(t*0.5) - 0.006*cos(t*1.7), 0.0001);
+10             PMO = round(0.010*cos(t*1.9) + 0.004*sin(t*0.3), 0.0001);
+11             SKW = round(0.008*sin(t*2.3) + 0.006*cos(t*1.1), 0.0001);
+12             PORT9 = round(0.9*MKT + 0.4*SMB - 0.2*HML + 0.3*PMO + 0.5*SKW + 0.003*sin(t*3.7), 0.0001);
+13             output;
+14           end;
+15           drop t;
+16         run;
+NOTE: DATA WORK.DATAINPUT
+
+
+NOTE: The data set WORK.DATAINPUT has 40 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+17
+18         data datainput3;
+19           do t=1 to 40;
+20             mskw = round(0.05*sin(t*0.8) + 0.02*cos(t*2.2), 0.0001);
+21             mret = round(0.01*sin(t*0.6) + 0.3*mskw + 0.004*cos(t*1.4), 0.0001);
+22             output;
+23           end;
+24           drop t;
+25         run;
+NOTE: DATA WORK.DATAINPUT3
+
+
+NOTE: The data set WORK.DATAINPUT3 has 40 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+26
+27         /*格兰杰因果检验*/
+28         proc varmax data=datainput3;
+29         	model mret=mskw / p=1;
+30         	causal group1=(mret) group2=(mskw);
+31         	causal group1=(mskw) group2=(mret);
+32         run;
+NOTE: PROC VARMAX data=WORK.DATAINPUT3
+

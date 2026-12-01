@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-01T09:35:31.004426Z",
+  "_captured_run_id": "r_35151276a04641d4bf3c7269893c59dc",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.IDXDRET has 15 observations and 3 variables.",
+    "NOTE: There were 15 observations read from the data set WORK.IDXDRET.",
+    "NOTE: The data set WORK.IDXDRET0 has 15 observations and 3 variables.",
+    "NOTE: There were 15 observations read from the data set WORK.IDXDRET0."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

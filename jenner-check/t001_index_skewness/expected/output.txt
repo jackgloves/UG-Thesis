@@ -1,0 +1,6 @@
+                                                   The Jenner System               09:35 Tuesday, December 1, 2026     1
+
+                                              Obs          mret    ymonth
+
+                                               1         0.0020    201705
+
