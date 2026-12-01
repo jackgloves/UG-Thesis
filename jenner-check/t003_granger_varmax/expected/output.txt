@@ -1,0 +1,41 @@
+                                                   The Jenner System               09:35 Tuesday, December 1, 2026     1
+
+
+                                                  The VARMAX Procedure
+
+                                                 Model Type: VARX(1,0)
+                                      Estimation Method: Least Squares Estimation
+                                               Number of Observations: 40
+                                               Dependent Variables: mret
+                                                    AR Order (p): 1
+                                                    MA Order (q): 0
+
+                                                  Parameter Estimates
+                        Parameter                Estimate    Std Error      t Value     Pr > |t|
+                        ---------                --------    ---------      -------     --------
+                        L1.mret->mret            0.318784     0.080080         3.98       0.0003
+                        Intercept.mret          -0.000093     0.001067        -0.09       0.9313
+                        mskw->mret               0.268868     0.030100         8.93       0.0000
+
+                                                  Information Criteria
+                                                   AICC      -345.802
+                                                   HQC       -344.591
+                                                   AIC       -346.978
+                                                   SBC       -340.324
+                                                   FPEC      0.000048
+
+
+
+                                                  The VARMAX Procedure
+
+                                              Granger-Causality Wald Test
+                                           Test   DF  Chi-Square  Pr > ChiSq
+                                              1    1        0.00      0.9458
+                                              2    1        0.32      0.5689
+
+                                            Test 1:  Group 1 Variables: mret
+                                                     Group 2 Variables: mskw
+                                            Test 2:  Group 1 Variables: mskw
+                                                     Group 2 Variables: mret
+
+

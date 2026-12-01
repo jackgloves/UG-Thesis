@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_index_skewness",
+  "source_file": "index data input.sas",
+  "source_blob_sha": "0d29c8f348c76fe9e65999c5772b640cbfd0b47c",
+  "source_commit": "5ee9707293644690e1e947d295af73723a6e2d0f",
+  "notes": "Rolling 30-day skewness of index returns, monthly mean skewness and monthly mean return via the getskw/getmskw/getmret macros; the infile read is replaced by a 20-row inline sample in autoexec.sas and the date loops are narrowed to that sample window; the final proc export is omitted."
+}

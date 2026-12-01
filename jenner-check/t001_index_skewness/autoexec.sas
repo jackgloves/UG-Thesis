@@ -1,0 +1,26 @@
+/* cap input rows for the captured run */
+options obs=100;
+
+/* stand-in for the RESSET_IDXDRET_1.txt index return file the script reads */
+data IDXDRET;
+  length IdxNm $60 TrdDt $10;
+  format IdxDRet 10.4;
+  input IdxNm $ TrdDt $ IdxDRet;
+  datalines;
+CSI300 2017-05-02 0.0041
+CSI300 2017-05-03 -0.0032
+CSI300 2017-05-04 0.0108
+CSI300 2017-05-05 -0.0075
+CSI300 2017-05-08 0.0013
+CSI300 2017-05-09 0.0210
+CSI300 2017-05-10 -0.0150
+CSI300 2017-05-11 0.0027
+CSI300 2017-05-12 -0.0049
+CSI300 2017-05-15 0.0066
+CSI300 2017-05-16 0.0091
+CSI300 2017-05-17 -0.0123
+CSI300 2017-05-18 0.0035
+CSI300 2017-05-19 -0.0018
+CSI300 2017-05-22 0.0152
+;
+run;

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_granger_varmax",
+  "source_file": "reg.sas",
+  "source_blob_sha": "60d077c21d5de9de1f1e056c686a56710f9836da",
+  "source_commit": "5ee9707293644690e1e947d295af73723a6e2d0f",
+  "notes": "proc varmax Granger-causality test between monthly market return and skewness; Excel import replaced by a generated 40-row sample in autoexec.sas."
+}

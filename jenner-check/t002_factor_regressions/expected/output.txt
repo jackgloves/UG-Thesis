@@ -1,0 +1,173 @@
+                                                   The Jenner System               09:35 Tuesday, December 1, 2026     1
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: PORT9                                                
+
+                                         Number of Observations Read        40
+                                         Number of Observations Used        40
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   5     0.01116     0.00223    429.91    <.0001
+                         Error                  34  0.00017652  0.00000519                    
+                         Corrected Total        39     0.01134                                
+
+                               Root MSE             0.00228    R-Square            0.9844
+                               Dependent Mean       0.00008    Adj R-Sq            0.9821
+                               Coeff Var         2761.91099
+
+                                                  Parameter Estimates                         
+
+                          Variable         DF     Estimate  Standard Error   t Value  Pr > |t|
+                          ---------  --------  -----------  --------------  --------  --------
+                          Intercept         1  -0.00004259      0.00036145     -0.12    0.9069
+                          MKT               1      0.89811         0.02289     39.24    <.0001
+                          SMB               1      0.39689         0.03299     12.03    <.0001
+                          HML               1     -0.19870         0.03804     -5.22    <.0001
+                          PMO               1      0.28831         0.04790      6.02    <.0001
+                          SKW               1      0.51581         0.05079     10.16    <.0001
+
+                                                   The Jenner System               09:35 Tuesday, December 1, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: PORT9                                                
+
+                                         Number of Observations Read        40
+                                         Number of Observations Used        40
+
+                                                 Analysis of Variance                         
+
+                                                      Sum of       Mean
+                         Source                 DF     Squares      Square   F Value    Pr > F
+                         ---------------  --------  ----------  ----------  --------  --------
+                         Model                   4     0.01102     0.00275    302.97    <.0001
+                         Error                  35  0.00031822  0.00000909                    
+                         Corrected Total        39     0.01134                                
+
+                               Root MSE             0.00302    R-Square            0.9719
+                               Dependent Mean       0.00008    Adj R-Sq            0.9687
+                               Coeff Var         3654.88852
+
+                                                  Parameter Estimates                         
+
+                          Variable         DF     Estimate  Standard Error   t Value  Pr > |t|
+                          ---------  --------  -----------  --------------  --------  --------
+                          Intercept         1  -0.00014784      0.00047757     -0.31    0.7587
+                          MKT               1      0.89385         0.03027     29.53    <.0001
+                          SMB               1      0.41585         0.04340      9.58    <.0001
+                          PMO               1      0.28636         0.06338      4.52    <.0001
+                          SKW               1      0.51256         0.06721      7.63    <.0001
+
+                                                   The Jenner System               09:35 Tuesday, December 1, 2026     3
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                               Dependent Variable: PORT9                                                
+
+                                         Number of Observations Read        40
+                                         Number of Observations Used        40
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF   Squares      Square   F Value    Pr > F
+                          ---------------  --------  --------  ----------  --------  --------
+                          Model                   1   0.00117     0.00117      4.39    0.0429
+                          Error                  38   0.01016  0.00026744                    
+                          Corrected Total        39   0.01134                                
+
+                               Root MSE             0.01635    R-Square            0.1036
+                               Dependent Mean       0.00008    Adj R-Sq            0.0800
+                               Coeff Var        19822.54568
+
+                                                  Parameter Estimates                        
+
+                          Variable         DF    Estimate  Standard Error   t Value  Pr > |t|
+                          ---------  --------  ----------  --------------  --------  --------
+                          Intercept         1  0.00008439         0.00259      0.03    0.9741
+                          SKW               1     0.75660         0.36112      2.10    0.0429
+
+                                                   The Jenner System               09:35 Tuesday, December 1, 2026     4
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: mret                                                
+
+                                         Number of Observations Read        40
+                                         Number of Observations Used        40
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF   Squares      Square   F Value    Pr > F
+                          ---------------  --------  --------  ----------  --------  --------
+                          Model                   1   0.00589     0.00589     95.65    <.0001
+                          Error                  38   0.00234  0.00006154                    
+                          Corrected Total        39   0.00822                                
+
+                               Root MSE             0.00784    R-Square            0.7157
+                               Dependent Mean       0.00026    Adj R-Sq            0.7082
+                               Coeff Var         2960.17001
+
+                                                  Parameter Estimates                        
+
+                          Variable         DF    Estimate  Standard Error   t Value  Pr > |t|
+                          ---------  --------  ----------  --------------  --------  --------
+                          Intercept         1  0.00007431         0.00124      0.06    0.9525
+                          mskw              1     0.31781         0.03250      9.78    <.0001
+
+                                                   The Jenner System               09:35 Tuesday, December 1, 2026     5
+
+                                                  The MEANS Procedure
+
+                     Variable     N            Mean         Std Dev         Minimum         Maximum
+                     ------------------------------------------------------------------------------
+                     MKT         40       0.0004750       0.0162024      -0.0292000       0.0280000
+                     SMB         40      -0.0004950       0.0113018      -0.0188000       0.0192000
+                     HML         40       0.0005875       0.0096532      -0.0177000       0.0172000
+                     PMO         40       0.0000450       0.0076526      -0.0137000       0.0119000
+                     SKW         40         -2.5E-6       0.0072516      -0.0126000       0.0138000
+                     ------------------------------------------------------------------------------
+
+                                                   The Jenner System               09:35 Tuesday, December 1, 2026     6
+
+                                                   The CORR Procedure
+
+                                 5  Variables:  MKT      SMB      HML      PMO      SKW
+
+
+                                                   Simple Statistics
+
+                     Variable         N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                     MKT             40     0.00048     0.01620     0.01900    -0.02920     0.02800
+                     SMB             40    -0.00050     0.01130    -0.01980    -0.01880     0.01920
+                     HML             40     0.00059     0.00965     0.02350    -0.01770     0.01720
+                     PMO             40     0.00004     0.00765     0.00180    -0.01370     0.01190
+                     SKW             40    -0.00000     0.00725  -0.0001000    -0.01260     0.01380
+
+
+                                       Pearson Correlation Coefficients, N = 40
+                                              Prob > |r| under H0: Rho=0
+
+                                     MKT           SMB           HML           PMO           SKW
+
+                       MKT       1.00000       0.15358       0.01948      -0.04200       0.08140
+                                                0.3441        0.9050        0.7969        0.6175
+
+                       SMB       0.15358       1.00000      -0.10484       0.03302       0.09055
+                                  0.3441                      0.5197        0.8397        0.5784
+
+                       HML       0.01948      -0.10484       1.00000       0.00349       0.00572
+                                  0.9050        0.5197                      0.9829        0.9721
+
+                       PMO      -0.04200       0.03302       0.00349       1.00000       0.07537
+                                  0.7969        0.8397        0.9829                      0.6439
+
+                       SKW       0.08140       0.09055       0.00572       0.07537       1.00000
+                                  0.6175        0.5784        0.9721        0.6439

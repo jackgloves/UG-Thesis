@@ -1,0 +1,110 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the Excel sheets the script imports: monthly factor returns and a 9th portfolio */
+5          data datainput;
+6            do t=1 to 40;
+7              MKT = round(0.02*sin(t*1.3) + 0.01*cos(t*0.7), 0.0001);
+8              SMB = round(0.015*cos(t*0.9) + 0.005*sin(t*2.1), 0.0001);
+9              HML = round(0.012*sin(t*0.5) - 0.006*cos(t*1.7), 0.0001);
+10             PMO = round(0.010*cos(t*1.9) + 0.004*sin(t*0.3), 0.0001);
+11             SKW = round(0.008*sin(t*2.3) + 0.006*cos(t*1.1), 0.0001);
+12             PORT9 = round(0.9*MKT + 0.4*SMB - 0.2*HML + 0.3*PMO + 0.5*SKW + 0.003*sin(t*3.7), 0.0001);
+13             output;
+14           end;
+15           drop t;
+16         run;
+NOTE: DATA WORK.DATAINPUT
+
+
+NOTE: The data set WORK.DATAINPUT has 40 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+17
+18         data datainput3;
+19           do t=1 to 40;
+20             mskw = round(0.05*sin(t*0.8) + 0.02*cos(t*2.2), 0.0001);
+21             mret = round(0.01*sin(t*0.6) + 0.3*mskw + 0.004*cos(t*1.4), 0.0001);
+22             output;
+23           end;
+24           drop t;
+25         run;
+NOTE: DATA WORK.DATAINPUT3
+
+
+NOTE: The data set WORK.DATAINPUT3 has 40 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+26
+27         /*CH-5*/
+28         %macro CH5(x=);
+29         	proc reg data=datainput;
+30         		MODEL PORT&x=MKT SMB HML PMO SKW;
+31         	run;
+32         %mend;
+33
+34         %CH5(x=9)
+35
+36
+37         /*CH-4*/
+38         %macro CH4 (x=);
+39         	proc reg data=datainput;
+40         		MODEL PORT&x=MKT SMB PMO SKW;
+41         	run;
+42         %mend;
+43
+44         %CH4(x=9)
+45
+46
+47         /*单纯回归偏度*/
+48         %macro getsimplereg (x=);
+49         	proc reg data=datainput;
+50         		MODEL PORT&x=SKW;
+51         	run;
+52         %mend;
+53
+54         %getsimplereg(x=9)
+55
+56         /*市场数据回归*/
+57         proc reg data=datainput3;
+NOTE: PROC REG data=WORK.DATAINPUT
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: PROC REG data=WORK.DATAINPUT
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: PROC REG data=WORK.DATAINPUT
+
+NOTE: PROC REG: processed 1 job(s) in batch
+58         	MODEL mret=mskw;
+59         run;
+60         /*描述性统计*/
+61         proc means data=datainput n mean std min max;
+NOTE: PROC REG data=WORK.DATAINPUT3
+
+NOTE: PROC REG: processed 1 job(s) in batch
+62         	var MKT SMB HML PMO SKW;
+63         	output out=x;
+64         run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.X has 5 observations and 8 variables.
+NOTE: PROC MEANS statement used.
+65         /*相关性检验*/
+66         PROC CORR DATA = datainput;
+67         VAR MKT SMB HML PMO SKW;
+68         run;
+NOTE: PROC CORR data=WORK.DATAINPUT
+
+NOTE: ODS plot written: ./ods_output/reg_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals.svg
+NOTE: ODS plot written: ./ods_output/reg_diagnostics1.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals1.svg
+NOTE: ODS plot written: ./ods_output/reg_diagnostics2.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals2.svg
+NOTE: ODS plot written: ./ods_output/reg_fitplot.svg
+NOTE: ODS plot written: ./ods_output/reg_diagnostics3.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals3.svg
+NOTE: ODS plot written: ./ods_output/reg_fitplot1.svg

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_factor_regressions",
+  "source_file": "reg.sas",
+  "source_blob_sha": "60d077c21d5de9de1f1e056c686a56710f9836da",
+  "source_commit": "5ee9707293644690e1e947d295af73723a6e2d0f",
+  "notes": "CH5/CH4/getsimplereg proc reg macros, market regression, proc means and proc corr on the factor columns; Excel imports replaced by generated 40-row samples in autoexec.sas."
+}
